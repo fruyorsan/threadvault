@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ThreadVault</title>
+  <link rel="stylesheet" href="./popup.css" />
+  <script type="module" src="./popup.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">TV</span>
+      <span class="brand-name">ThreadVault</span>
+      <span id="platform-badge" class="badge badge-muted">Scanning…</span>
+    </div>
+    <span id="tier-badge" class="badge badge-free">Free</span>
+  </header>
+
+  <section class="summary">
+    <div id="thread-title" class="thread-title">Reading active tab…</div>
+    <div id="thread-stats" class="thread-stats">0 turns · 0 words · 0 code blocks</div>
+  </section>
+
+  <div id="status-banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+  <nav class="tabs" role="tablist" aria-label="ThreadVault sections">
+    <button type="button" class="tab active" data-tab="export" role="tab" aria-selected="true">Export</button>
+    <button type="button" class="tab" data-tab="turns" role="tab" aria-selected="false">
+      Select Turns <span id="selected-count" class="count-pill">0</span>
+    </button>
+    <button type="button" class="tab" data-tab="pro" role="tab" aria-selected="false">Pro ($9)</button>
+  </nav>
+
+  <main class="content">
+    <!-- EXPORT TAB -->
+    <section id="panel-export" class="panel">
+      <div class="group-label">Free Exports</div>
+      <div class="btn-row">
+        <button id="btn-copy-md" type="button" class="btn btn-primary">Copy Markdown</button>
+        <button id="btn-dl-md" type="button" class="btn btn-secondary">Download .md</button>
+      </div>
+
+      <div class="group-label">
+        <span>Pro Exports</span>
+        <span class="mini-tag">Lifetime $9</span>
+      </div>
+      <div class="pro-grid">
+        <button id="btn-pdf-light" type="button" class="btn btn-pro" data-pro-action="true">
+          <span>PDF (Light)</span>
+          <span class="lock-icon" aria-hidden="true">🔒</span>
+        </button>
+        <button id="btn-pdf-dark" type="button" class="btn btn-pro" data-pro-action="true">
+          <span>PDF (Dark)</span>
+          <span class="lock-icon" aria-hidden="true">🔒</span>
+        </button>
+        <button id="btn-obsidian" type="button" class="btn btn-pro" data-pro-action="true">
+          <span>Obsidian YAML</span>
+          <span class="lock-icon" aria-hidden="true">🔒</span>
+        </button>
+        <button id="btn-code-bundle" type="button" class="btn btn-pro" data-pro-action="true">
+          <span>Code Bundle (.md)</span>
+          <span class="lock-icon" aria-hidden="true">🔒</span>
+        </button>
+        <button id="btn-json" type="button" class="btn btn-pro btn-span" data-pro-action="true">
+          <span>Structured JSON Archive (.json)</span>
+          <span class="lock-icon" aria-hidden="true">🔒</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TURNS TAB -->
+    <section id="panel-turns" class="panel" hidden>
+      <div class="turns-toolbar">
+        <div class="mini-actions">
+          <button id="btn-select-all" type="button" class="chip-btn">All</button>
+          <button id="btn-select-assistant" type="button" class="chip-btn">Assistant Only</button>
+          <button id="btn-select-none" type="button" class="chip-btn">Clear</button>
+        </div>
+        <span id="turns-lock-note" class="turns-lock">Pro unlocks selective export</span>
+      </div>
+      <div id="turns-list" class="turns-list"></div>
+    </section>
+
+    <!-- PRO TAB -->
+    <section id="panel-pro" class="panel" hidden>
+      <div class="pro-card">
+        <div class="pro-head">
+          <strong>ThreadVault Pro Lifetime</strong>
+          <span id="price-label" class="price-pill">$9 one-time</span>
+        </div>
+        <ul class="pro-list">
+          <li>Styled Light &amp; Dark Print-Ready PDF</li>
+          <li>Obsidian YAML frontmatter &amp; callouts</li>
+          <li>Selective Turn Picker before export</li>
+          <li>Code Blocks Bundle (.md) &amp; JSON Archive</li>
+          <li>Up to 3 browser activations via Polar.sh</li>
+        </ul>
+        <button id="btn-buy-pro" type="button" class="btn btn-primary btn-block">
+          Get Lifetime License — $9
+        </button>
+      </div>
+
+      <div class="license-box">
+        <label class="license-label" for="license-input">Activate License Key</label>
+        <input id="license-input" class="license-input" type="text" placeholder="TVPRO-XXXX-XXXX-XXXX" autocomplete="off" />
+        <div class="btn-row">
+          <button id="btn-activate" type="button" class="btn btn-emerald">Activate</button>
+          <button id="btn-validate" type="button" class="btn btn-secondary">Validate</button>
+          <button id="btn-deactivate" type="button" class="btn btn-ghost">Deactivate</button>
+        </div>
+        <div id="license-state" class="license-state">Status: Free tier active</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Local-only extraction · Zero tracking</span>
+    <span id="version-label">v1.0.0</span>
+  </footer>
+</body>
+</html>

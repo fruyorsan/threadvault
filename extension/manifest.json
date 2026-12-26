@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "ThreadVault — AI Chat Exporter & Code Clipper",
+  "version": "1.0.0",
+  "description": "Export ChatGPT, Claude, Gemini, DeepSeek, Grok & Perplexity chats to clean Markdown, Obsidian YAML, Code Bundles, JSON & PDF.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.polar.sh/*"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Export AI Chat with ThreadVault",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
